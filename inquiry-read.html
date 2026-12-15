@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="./assets/logo-BI4HdtfF.svg" type="image/svg+xml">
+
+  <title>문의 상세</title>
+  <script type="module" crossorigin src="./assets/common-Dy4xa_5V.js"></script>
+  <script type="module" crossorigin src="./assets/preload-helper-PPVm8Dsz.js"></script>
+  <script type="module" crossorigin src="./assets/record-D75LeI9x.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/common-BgGCs_cE.css">
+</head>
+<body data-page="inquiry-read">
+  <a class="skip" href="#content">본문 바로가기</a>
+<header class="topbar">
+  <div class="mast"><a class="brand" href="./index.html">
+  <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%20fill='none'%3e%3cpath%20d='M3%208%2012%203v18l8%204.7V37L5.5%2028.6A5%205%200%200%201%203%2024.3Z'%20fill='%231749cb'/%3e%3cpath%20d='M37%208%2028%203v18l-8%204.7V37l14.5-8.4a5%205%200%200%200%202.5-4.3Z'%20fill='%23276afb'/%3e%3cpath%20d='M15.5%209.1%2024.5%204v15.1L20%2021.7l-4.5-2.6Z'%20fill='%234ab1ff'/%3e%3c/svg%3e" width="38" height="38" alt="">
+  <span data-brand>UCS Admin</span>
+</a>
+</div>
+  <button type="button" class="icon-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="true" aria-label="메뉴 접기"><i data-lucide="menu"></i></button>
+  <nav class="crumbs" aria-label="현재 경로">
+    <a href="./index.html" aria-label="홈"><i data-lucide="house"></i></a>
+    <i data-lucide="chevron-right"></i>
+    <span aria-current="page">문의 상세</span>
+  </nav>
+  <div class="utilities">
+    <div class="timer">
+      <i data-lucide="clock-3"></i><time id="remaining" aria-label="남은 로그인 시간">30:00</time>
+      <button type="button" id="extend">연장</button>
+    </div>
+    <div class="popup-wrap">
+      <button type="button" class="icon-btn" id="alarm" data-popup="alerts" aria-expanded="false" aria-label="알림"><i data-lucide="bell"></i></button>
+      <div class="popup" id="alerts" hidden>
+        <strong>알림</strong>
+        <div id="alert-list"></div>
+      </div>
+    </div>
+    <div class="popup-wrap">
+      <button type="button" class="profile" data-popup="account" aria-expanded="false" aria-label="내 계정 메뉴">
+        <span class="avatar"><i data-lucide="user-round"></i></span>
+        <span><b data-username>김관리</b> 님</span><i data-lucide="chevron-down"></i>
+      </button>
+      <div class="popup" id="account" hidden>
+        <strong data-role></strong>
+        <a href="./profile.html"><i data-lucide="user-round"></i>내 정보 수정</a>
+        <button type="button" data-logout><i data-lucide="log-out"></i>로그아웃</button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="scrim" hidden></div>
+<aside class="sidebar" id="sidebar">
+  <nav aria-label="주 메뉴">
+    <a href="./index.html" data-nav><i data-lucide="layout-dashboard"></i>대시보드</a>
+    <h2>서비스 관리</h2>
+    <a href="./members.html" data-nav><i data-lucide="users"></i>회원 관리</a>
+    <a href="./notices.html" data-nav><i data-lucide="megaphone"></i>공지사항</a>
+    <a href="./inquiries.html" aria-current="page" data-nav><i data-lucide="messages-square"></i>문의 관리<span class="badge-count" data-waiting></span></a>
+    <a href="./statistics.html" data-nav><i data-lucide="chart-no-axes-combined"></i>통계 분석</a>
+    <h2>시스템 관리</h2>
+    <a href="./admins.html" data-nav data-super><i data-lucide="shield-check"></i>관리자 및 권한</a>
+    <a href="./logs.html" data-nav><i data-lucide="history"></i>활동 이력</a>
+    <a href="./settings.html" data-nav data-super><i data-lucide="settings"></i>시스템 설정</a>
+    <div class="nav-divider" role="separator"></div>
+    <a href="./guide.html" data-nav><i data-lucide="book-open"></i>컴포넌트 가이드</a>
+  </nav>
+  <button type="button" class="logout" data-logout><i data-lucide="log-out"></i>로그아웃</button>
+</aside>
+
+
+  <main id="content">
+    <div class="page-head">
+      <h1>문의 상세</h1>
+      <a href="./inquiries.html" class="more" data-list><i data-lucide="arrow-left"></i>목록으로</a>
+    </div>
+    <section class="panel question-panel">
+  <div class="article-title"><span id="status"></span><h2 data-field="title"></h2></div>
+  <dl class="article-meta">
+    <div><dt>문의자</dt><dd data-field="author"></dd></div>
+    <div><dt>문의일</dt><dd data-field="date"></dd></div>
+  </dl>
+  <p data-field="body"></p>
+</section>
+
+    <section class="panel reply-content">
+      <div class="panel-head"><h2>답변 내용</h2><span id="reply-meta"></span></div>
+      <div id="answer" class="rich-content"></div>
+    </section>
+    <div class="notice-actions">
+  <a class="krds-btn tertiary medium" data-list><i data-lucide="list"></i>목록</a>
+  <div data-edit>
+    <button class="krds-btn tertiary medium danger" id="delete" aria-expanded="false" aria-controls="delete-area"><i data-lucide="trash-2"></i>삭제</button>
+    <a class="krds-btn primary medium" id="edit"><i data-lucide="pencil"></i><span>수정</span></a>
+  </div>
+</div>
+<section class="panel delete-area" id="delete-area" hidden>
+  <div><h2>선택한 항목을 삭제하시겠습니까?</h2><p>삭제 후에는 복구할 수 없습니다.</p></div>
+  <div>
+    <button class="krds-btn tertiary small" id="cancel-delete">취소</button>
+    <button class="krds-btn primary small" id="confirm-delete">삭제 확인</button>
+  </div>
+</section>
+
+  </main>
+  <div class="toast" role="status" hidden></div>
+<dialog id="confirm" class="dialog" aria-labelledby="confirm-title">
+  <form method="dialog">
+    <h2 id="confirm-title">확인</h2>
+    <p></p>
+    <div class="actions">
+      <button class="krds-btn tertiary medium" value="cancel">취소</button>
+      <button class="krds-btn primary medium" value="ok">확인</button>
+    </div>
+  </form>
+</dialog>
+
+</body>
+</html>

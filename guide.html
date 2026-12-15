@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="./assets/logo-BI4HdtfF.svg" type="image/svg+xml">
+
+  <title>컴포넌트 가이드</title>
+  <script type="module" crossorigin src="./assets/guide-yCDHIjAz.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/common-Dy4xa_5V.js">
+  <link rel="modulepreload" crossorigin href="./assets/editor-NAnGzuhr.js">
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-PPVm8Dsz.js">
+  <link rel="modulepreload" crossorigin href="./assets/exports-DRYTQD2a.js">
+  <link rel="stylesheet" crossorigin href="./assets/common-BgGCs_cE.css">
+  <link rel="stylesheet" crossorigin href="./assets/editor-BCnyoBGC.css">
+</head>
+<body data-page="guide">
+  <a class="skip" href="#content">본문 바로가기</a>
+<header class="topbar">
+  <div class="mast"><a class="brand" href="./index.html">
+  <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%20fill='none'%3e%3cpath%20d='M3%208%2012%203v18l8%204.7V37L5.5%2028.6A5%205%200%200%201%203%2024.3Z'%20fill='%231749cb'/%3e%3cpath%20d='M37%208%2028%203v18l-8%204.7V37l14.5-8.4a5%205%200%200%200%202.5-4.3Z'%20fill='%23276afb'/%3e%3cpath%20d='M15.5%209.1%2024.5%204v15.1L20%2021.7l-4.5-2.6Z'%20fill='%234ab1ff'/%3e%3c/svg%3e" width="38" height="38" alt="">
+  <span data-brand>UCS Admin</span>
+</a>
+</div>
+  <button type="button" class="icon-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="true" aria-label="메뉴 접기"><i data-lucide="menu"></i></button>
+  <nav class="crumbs" aria-label="현재 경로">
+    <a href="./index.html" aria-label="홈"><i data-lucide="house"></i></a>
+    <i data-lucide="chevron-right"></i>
+    <span aria-current="page">컴포넌트 가이드</span>
+  </nav>
+  <div class="utilities">
+    <div class="timer">
+      <i data-lucide="clock-3"></i><time id="remaining" aria-label="남은 로그인 시간">30:00</time>
+      <button type="button" id="extend">연장</button>
+    </div>
+    <div class="popup-wrap">
+      <button type="button" class="icon-btn" id="alarm" data-popup="alerts" aria-expanded="false" aria-label="알림"><i data-lucide="bell"></i></button>
+      <div class="popup" id="alerts" hidden>
+        <strong>알림</strong>
+        <div id="alert-list"></div>
+      </div>
+    </div>
+    <div class="popup-wrap">
+      <button type="button" class="profile" data-popup="account" aria-expanded="false" aria-label="내 계정 메뉴">
+        <span class="avatar"><i data-lucide="user-round"></i></span>
+        <span><b data-username>김관리</b> 님</span><i data-lucide="chevron-down"></i>
+      </button>
+      <div class="popup" id="account" hidden>
+        <strong data-role></strong>
+        <a href="./profile.html"><i data-lucide="user-round"></i>내 정보 수정</a>
+        <button type="button" data-logout><i data-lucide="log-out"></i>로그아웃</button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="scrim" hidden></div>
+<aside class="sidebar" id="sidebar">
+  <nav aria-label="주 메뉴">
+    <a href="./index.html" data-nav><i data-lucide="layout-dashboard"></i>대시보드</a>
+    <h2>서비스 관리</h2>
+    <a href="./members.html" data-nav><i data-lucide="users"></i>회원 관리</a>
+    <a href="./notices.html" data-nav><i data-lucide="megaphone"></i>공지사항</a>
+    <a href="./inquiries.html" data-nav><i data-lucide="messages-square"></i>문의 관리<span class="badge-count" data-waiting></span></a>
+    <a href="./statistics.html" data-nav><i data-lucide="chart-no-axes-combined"></i>통계 분석</a>
+    <h2>시스템 관리</h2>
+    <a href="./admins.html" data-nav data-super><i data-lucide="shield-check"></i>관리자 및 권한</a>
+    <a href="./logs.html" data-nav><i data-lucide="history"></i>활동 이력</a>
+    <a href="./settings.html" data-nav data-super><i data-lucide="settings"></i>시스템 설정</a>
+    <div class="nav-divider" role="separator"></div>
+    <a href="./guide.html" aria-current="page" data-nav><i data-lucide="book-open"></i>컴포넌트 가이드</a>
+  </nav>
+  <button type="button" class="logout" data-logout><i data-lucide="log-out"></i>로그아웃</button>
+</aside>
+
+
+  <main id="content">
+    <div class="page-head">
+      <h1>컴포넌트 가이드</h1>
+      <a href="https://www.krds.go.kr/" class="krds-btn tertiary small" target="_blank" rel="noopener">KRDS 공식 문서<i data-lucide="arrow-up-right"></i></a>
+    </div>
+    <section class="panel guide-tools" aria-label="컴포넌트 찾기">
+      <div class="filters">
+        <button aria-pressed="true">전체</button>
+        <button aria-pressed="false">기본</button>
+        <button aria-pressed="false">입력</button>
+        <button aria-pressed="false">목록과 탐색</button>
+        <button aria-pressed="false">피드백</button>
+        <button aria-pressed="false">관리 도구</button>
+      </div>
+      <input type="search" id="find" class="krds-input small" placeholder="이름 또는 클래스 검색" aria-label="컴포넌트 검색">
+    </section>
+    <div class="guide-grid">
+      <section class="panel sample" data-group="기본">
+        <h2>버튼</h2>
+        <p>주요 작업은 primary, 보조 작업은 secondary 또는 tertiary를 사용합니다.</p>
+        <div class="preview">
+          <button type="button" class="krds-btn primary medium">저장</button>
+          <button type="button" class="krds-btn secondary medium">미리보기</button>
+          <button type="button" class="krds-btn tertiary medium">취소</button>
+          <button type="button" class="krds-btn primary medium" disabled>비활성화</button>
+        </div>
+        <div class="snippet">
+          <button type="button" class="show-code" aria-expanded="false">HTML 보기</button>
+          <button type="button" class="copy-code"><i data-lucide="copy"></i>복사</button>
+        </div>
+        <pre hidden><code></code></pre>
+      </section>
+      <section class="panel sample" data-group="기본">
+        <h2>버튼 크기</h2>
+        <p>목록 도구는 small, 폼 작업은 medium, 로그인 버튼은 large를 사용합니다.</p>
+        <div class="preview">
+          <button type="button" class="krds-btn primary small">작은 버튼</button>
+          <button type="button" class="krds-btn primary medium">중간 버튼</button>
+          <button type="button" class="krds-btn primary large">큰 버튼</button>
+        </div>
+        <div class="snippet">
+          <button type="button" class="show-code" aria-expanded="false">HTML 보기</button>
+          <button type="button" class="copy-code"><i data-lucide="copy"></i>복사</button>
+        </div>
+        <pre hidden><code></code></pre>
+      </section>
+      <section class="panel sample" data-group="기본">
+        <h2>배지</h2>
+        <p>상태를 색상과 텍스트로 함께 표시합니다.</p>
+        <div class="preview">
+          <span class="krds-badge bg-light-primary">답변완료</span>
+          <span class="krds-badge bg-light-warning">답변대기</span>
+          <span class="krds-badge bg-light-success">정상</span>
+          <span class="krds-badge bg-light-danger">중요</span>
+          <span class="krds-badge outline-gray">비공개</span>
+        </div>
+        <div class="snippet">
+          <button type="button" class="show-code" aria-expanded="false">HTML 보기</button>
+          <button type="button" class="copy-code"><i data-lucide="copy"></i>복사</button>
+        </div>
+        <pre hidden><code></code></pre>
+      </section>
+      <section class="panel sample" data-group="입력">
+        <h2>텍스트 입력</h2>
+        <p>입력 목적을 레이블로 표시하고, 필요한 경우 입력 형식을 안내합니다.</p>
+        <div class="preview">
+          <label for="sample-name">회원 이름</label>
+          <input class="krds-input medium" id="sample-name" placeholder="이름을 입력하세요">
+        </div>
+        <div class="snippet">
+          <button type="button" class="show-code" aria-expanded="false">HTML 보기</button>
+          <button type="button" class="copy-code"><i data-lucide="copy"></i>복사</button>
+        </div>
+        <pre hidden><code></code></pre>
+      </section>
+      <section class="panel sample" data-group="입력">
+        <h2>셀렉트</h2>
+        <p>여러 항목 중 하나를 선택할 때 사용합니다.</p>
+        <div class="preview">
+          <label for="sample-select">회원 상태</label>
+          <select class="krds-form-select medium" id="sample-select">
+            <option>전체</option>
+            <option>정상</option>
+            <option>휴면</option>
+            <option>이용정지</option>
+          </select>
+        </div>
+        <div class="snippet">
+          <button type="button" class="show-code" aria-expanded="false">HTML 보기</button>
+          <button type="button" class="copy-code"><i data-lucide="copy"></i>복사</button>
+        </div>
+        <pre hidden><code></code></pre>
+      </section>
+      <section class="panel sample" data-group="입력">
+        <h2>체크박스</h2>
+        <p>여러 항목을 동시에 선택할 수 있습니다.</p>
+        <div class="preview">
+          <div class="krds-check-area">
+            <div class="krds-form-check">
+              <input type="checkbox" id="email-check" checked>
+              <label for="email-check">이메일</label>
+            </div>
+            <div class="krds-form-check">
+              <input type="checkbox" id="sms-check">
+              <label for="sms-check">문자메시지</label>
+            </div>
+          </div>
+        </div>
+        <div class="snippet">
+          <button type="button" class="show-code" aria-expanded="false">HTML 보기</button>
+          <button type="button" class="copy-code"><i data-lucide="copy"></i>복사</button>
+        </div>
+        <pre hidden><code></code></pre>
+      </section>
+      <section class="panel sample" data-group="입력">
+        <h2>라디오 버튼</h2>
+        <p>같은 그룹의 선택지에 동일한 name 속성을 지정합니다.</p>
+        <div class="preview">
+          <div class="krds-check-area">
+            <div class="krds-form-check">
+              <input type="radio" name="visibility" id="publish" checked>
+              <label for="publish">공개</label>
+            </div>
+            <div class="krds-form-check">
+              <input type="radio" name="visibility" id="private">
+              <label for="private">비공개</label>
+            </div>
+          </div>
+        </div>
+        <div class="snippet">
+          <button type="button" class="show-code" aria-expanded="false">HTML 보기</button>
+          <button type="button" class="copy-code"><i data-lucide="copy"></i>복사</button>
+        </div>
+        <pre hidden><code></code></pre>
+      </section>
+      <section class="panel sample" data-group="입력">
+        <h2>토글 스위치</h2>
+        <p>설정의 켜짐과 꺼짐을 전환합니다.</p>
+        <div class="preview">
+          <div class="krds-form-toggle-switch">
+            <input type="checkbox" id="alert-toggle" checked>
+            <label for="alert-toggle"><span class="switch-toggle"><i></i></span>문의 알림</label>
+          </div>
+        </div>
+        <div class="snippet">
+          <button type="button" class="show-code" aria-expanded="false">HTML 보기</button>
+          <button type="button" class="copy-code"><i data-lucide="copy"></i>복사</button>
+        </div>
+        <pre hidden><code></code></pre>
+      </section>
+      <section class="panel sample" data-group="입력">
+        <h2>여러 줄 입력</h2>
+        <p>긴 본문에 글자 수 제한을 지정합니다.</p>
+        <div class="preview">
+          <label for="sample-memo">메모 (200자 이내)</label>
+          <textarea class="krds-input" id="sample-memo" maxlength="200" placeholder="메모를 입력하세요"></textarea>
+        </div>
+        <div class="snippet">
+          <button type="button" class="show-code" aria-expanded="false">HTML 보기</button>
+          <button type="button" class="copy-code"><i data-lucide="copy"></i>복사</button>
+        </div>
+        <pre hidden><code></code></pre>
+      </section>
+      <section class="panel sample" data-group="목록과 탐색">
+        <h2>표</h2>
+        <p>표의 제목과 열 머리글을 명시합니다.</p>
+        <div class="preview">
+          <div class="krds-table-wrap scroll">
+            <table class="tbl col data">
+              <caption>회원 이름과 상태</caption>
+              <thead><tr><th scope="col">이름</th><th scope="col">상태</th></tr></thead>
+              <tbody><tr><td>김민준</td><td>정상</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="snippet">
+          <button type="button" class="show-code" aria-expanded="false">HTML 보기</button>
+          <button type="button" class="copy-code"><i data-lucide="copy"></i>복사</button>
+        </div>
+        <pre hidden><code></code></pre>
+      </section>
+      <section class="panel sample" data-group="목록과 탐색">
+        <h2>페이지 이동</h2>
+        <p>현재 페이지에 aria-current를 지정합니다. 목록 동작은 js/list.js에서 처리합니다.</p>
+        <div class="preview">
+          <div class="krds-pagination">
+            <div class="page-links">
+              <button class="page-link active" aria-current="page">1</button>
+              <button class="page-link">2</button>
+              <button class="page-link">3</button>
+            </div>
+          </div>
+        </div>
+        <div class="snippet">
+          <button type="button" class="show-code" aria-expanded="false">HTML 보기</button>
+          <button type="button" class="copy-code"><i data-lucide="copy"></i>복사</button>
+        </div>
+        <pre hidden><code></code></pre>
+      </section>
+      <section class="panel sample" data-group="목록과 탐색">
+        <h2>아코디언</h2>
+        <p>제목을 눌러 상세 내용을 열고 닫습니다. 동작 예시는 js/guide.js에 있습니다.</p>
+        <div class="preview">
+          <div class="krds-accordion">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button type="button" class="btn-accordion" aria-expanded="false" aria-controls="sample-panel">계정 정보를 변경하려면 어떻게 하나요?</button>
+              </h3>
+              <div id="sample-panel" class="accordion-collapse collapse" hidden>
+                <div class="accordion-body">오른쪽 상단 계정 메뉴에서 내 정보 수정을 선택하세요.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="snippet">
+          <button type="button" class="show-code" aria-expanded="false">HTML 보기</button>
+          <button type="button" class="copy-code"><i data-lucide="copy"></i>복사</button>
+        </div>
+        <pre hidden><code></code></pre>
+      </section>
+      <section class="panel sample" data-group="피드백">
+        <h2>확인 대화상자</h2>
+        <p>삭제처럼 되돌리기 어려운 작업에 사용합니다. 공통 마크업은 includes/common.html에 있습니다.</p>
+        <div class="preview">
+          <button type="button" class="krds-btn secondary medium" id="dialog-example">대화상자 열기</button>
+        </div>
+        <div class="snippet">
+          <button type="button" class="show-code" aria-expanded="false">HTML 보기</button>
+          <button type="button" class="copy-code"><i data-lucide="copy"></i>복사</button>
+        </div>
+        <pre hidden><code></code></pre>
+      </section>
+      <section class="panel sample" data-group="피드백">
+        <h2>토스트</h2>
+        <p>짧은 완료 메시지를 알립니다. js/ui.js의 toast 함수를 호출합니다.</p>
+        <div class="preview">
+          <button type="button" class="krds-btn secondary medium" id="toast-example">저장 알림 보기</button>
+        </div>
+        <div class="snippet">
+          <button type="button" class="show-code" aria-expanded="false">HTML 보기</button>
+          <button type="button" class="copy-code"><i data-lucide="copy"></i>복사</button>
+        </div>
+        <pre hidden><code></code></pre>
+      </section>
+      <section class="panel sample wide" data-group="관리 도구">
+        <h2>서식 편집기</h2>
+        <p>공지사항과 문의 답변에서 사용하는 Quill 편집기입니다. includes/rich-editor.html과 js/editor.js의 createEditor를 함께 사용합니다.</p>
+        <div class="preview" id="sample-editor">
+          <div class="panel-head"><span id="body-label">내용</span><span id="length"></span></div>
+          <div class="rich-editor">
+  <div class="editor-tools" role="group" aria-label="본문 서식">
+    <select aria-label="문단 스타일" id="heading">
+      <option value="">본문</option><option value="2">제목 1</option><option value="3">제목 2</option>
+    </select>
+    <div>
+      <button type="button" data-cmd="undo" title="실행 취소" aria-label="실행 취소"><i data-lucide="undo-2"></i></button>
+      <button type="button" data-cmd="redo" title="다시 실행" aria-label="다시 실행"><i data-lucide="redo-2"></i></button>
+    </div>
+    <div>
+      <button type="button" data-cmd="bold" title="굵게" aria-label="굵게"><i data-lucide="bold"></i></button>
+      <button type="button" data-cmd="italic" title="기울임" aria-label="기울임"><i data-lucide="italic"></i></button>
+      <button type="button" data-cmd="underline" title="밑줄" aria-label="밑줄"><i data-lucide="underline"></i></button>
+      <button type="button" data-cmd="strike" title="취소선" aria-label="취소선"><i data-lucide="strikethrough"></i></button>
+    </div>
+    <div>
+      <button type="button" data-cmd="left" title="왼쪽 정렬" aria-label="왼쪽 정렬"><i data-lucide="align-left"></i></button>
+      <button type="button" data-cmd="center" title="가운데 정렬" aria-label="가운데 정렬"><i data-lucide="align-center"></i></button>
+      <button type="button" data-cmd="right" title="오른쪽 정렬" aria-label="오른쪽 정렬"><i data-lucide="align-right"></i></button>
+    </div>
+    <div>
+      <button type="button" data-cmd="ordered" title="번호 목록" aria-label="번호 목록"><i data-lucide="list-ordered"></i></button>
+      <button type="button" data-cmd="bullet" title="글머리 기호" aria-label="글머리 기호"><i data-lucide="list"></i></button>
+      <button type="button" data-cmd="blockquote" title="인용문" aria-label="인용문"><i data-lucide="quote"></i></button>
+    </div>
+    <div>
+      <button type="button" data-cmd="link" title="링크" aria-label="링크"><i data-lucide="link-2"></i></button>
+      <button type="button" data-cmd="clean" title="서식 지우기" aria-label="서식 지우기"><i data-lucide="remove-formatting"></i></button>
+    </div>
+  </div>
+  <div id="link-fields" hidden>
+    <input class="krds-input small" id="url" aria-label="링크 주소" placeholder="https://">
+    <button type="button" class="krds-btn small secondary" id="set-link">적용</button>
+    <button type="button" class="krds-btn small tertiary" id="remove-link">링크 해제</button>
+    <button type="button" class="icon-btn" aria-label="링크 입력 닫기" id="close-link"><i data-lucide="x"></i></button>
+  </div>
+  <div id="rich-body" class="rich-content"></div>
+</div>
+
+          <p id="input-error" hidden></p>
+        </div>
+        <div class="snippet">
+          <button type="button" class="show-code" aria-expanded="false">HTML 보기</button>
+          <button type="button" class="copy-code"><i data-lucide="copy"></i>복사</button>
+        </div>
+        <pre hidden><code></code></pre>
+      </section>
+      <section class="panel sample wide" data-group="관리 도구">
+        <h2>엑셀 및 CSV 다운로드</h2>
+        <p>includes/downloads.html과 js/exports.js의 bindDownloads를 연결합니다. 아래 버튼으로 예시 데이터 2건을 내려받을 수 있습니다.</p>
+        <div class="preview" id="sample-download">
+          <div class="downloads">
+  <button type="button" class="krds-btn small tertiary" id="excel"><i data-lucide="file-spreadsheet"></i>엑셀 다운로드</button>
+  <button type="button" class="krds-btn small tertiary" id="export" aria-label="CSV 다운로드"><i data-lucide="download"></i>CSV</button>
+</div>
+
+        </div>
+        <div class="snippet">
+          <button type="button" class="show-code" aria-expanded="false">HTML 보기</button>
+          <button type="button" class="copy-code"><i data-lucide="copy"></i>복사</button>
+        </div>
+        <pre hidden><code></code></pre>
+      </section>
+    </div>
+    <p id="no-match" class="empty" hidden>일치하는 컴포넌트가 없습니다.</p>
+    <p class="credit">디자인 및 컴포넌트 출처 · 행정안전부 대한민국 디자인 시스템 KRDS · krds-uiux 1.1.0</p>
+  </main>
+  <div class="toast" role="status" hidden></div>
+<dialog id="confirm" class="dialog" aria-labelledby="confirm-title">
+  <form method="dialog">
+    <h2 id="confirm-title">확인</h2>
+    <p></p>
+    <div class="actions">
+      <button class="krds-btn tertiary medium" value="cancel">취소</button>
+      <button class="krds-btn primary medium" value="ok">확인</button>
+    </div>
+  </form>
+</dialog>
+
+</body>
+</html>
