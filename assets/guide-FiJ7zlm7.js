@@ -1,4 +1,4 @@
-import{$ as u,a as t,t as d,c as b}from"./common-Cqgehk70.js";import{createEditor as p}from"./editor-BllojNzd.js";import{b as h}from"./exports-XGZynMUd.js";import"./preload-helper-PPVm8Dsz.js";const v=`<div class="rich-editor">
+import{$ as u,a as t,t as d,c as b}from"./common-DWI2yqC3.js";import{createEditor as p}from"./editor-Cld5oL4_.js";import{b as h}from"./exports-Byap-bDb.js";import"./preload-helper-PPVm8Dsz.js";const m=`<div class="rich-editor">
   <div class="editor-tools" role="group" aria-label="본문 서식">
     <select aria-label="문단 스타일" id="heading">
       <option value="">본문</option><option value="2">제목 1</option><option value="3">제목 2</option>
@@ -36,7 +36,7 @@ import{$ as u,a as t,t as d,c as b}from"./common-Cqgehk70.js";import{createEdito
   </div>
   <div id="rich-body" class="rich-content"></div>
 </div>
-`,m=`<div class="scrim" hidden></div>
+`,v=`<div class="scrim" hidden></div>
 <div class="sidebar" id="sidebar">
   <nav aria-label="주 메뉴">
     <ul class="nav-tree">
@@ -98,6 +98,7 @@ import{$ as u,a as t,t as d,c as b}from"./common-Cqgehk70.js";import{createEdito
                 </li>
               </ul>
             </li>
+            <li data-super><a href="./menus.html" data-nav>포털 메뉴 관리</a></li>
             <li data-super><a href="./settings.html" data-nav>시스템 설정</a></li>
             <li><a href="./profile.html" data-nav>내 정보 수정</a></li>
           </ul>
@@ -113,6 +114,6 @@ import{$ as u,a as t,t as d,c as b}from"./common-Cqgehk70.js";import{createEdito
   <button type="button" class="krds-btn small tertiary" id="export" aria-label="CSV 다운로드"><i data-lucide="download"></i>CSV</button>
 </div>
 `,o=u(".sample");for(const a of o){const e=t(".preview",a),n=e.id==="sample-editor"?`<span id="body-label">내용</span><span id="length"></span>
-`+v+`
-<p hidden id="input-error"></p>`:e.id==="sample-navigation"?m:e.id==="sample-download"?f:e.innerHTML.trim().replace(/\n {10}/g,`
+`+m+`
+<p hidden id="input-error"></p>`:e.id==="sample-navigation"?v:e.id==="sample-download"?f:e.innerHTML.trim().replace(/\n {10}/g,`
 `),i=t("pre",a);t("code",i).textContent=n;const l=t(".show-code",a),r=t("h2",a).textContent.trim(),s=t(".copy-code",a);i.id="code-"+o.indexOf(a),l.setAttribute("aria-controls",i.id),l.setAttribute("aria-label",l.textContent+" · "+r),s.setAttribute("aria-label",s.textContent.trim()+" · "+r),l.onclick=()=>{i.hidden=!i.hidden,l.setAttribute("aria-expanded",String(!i.hidden)),l.textContent=i.hidden?"HTML 보기":"HTML 닫기",l.setAttribute("aria-label",l.textContent+" · "+r)},s.onclick=async()=>{try{await navigator.clipboard.writeText(n),d("HTML을 복사했습니다.")}catch{i.hidden&&l.click(),window.getSelection().selectAllChildren(i),d("선택한 코드를 복사해 주세요.")}}}function c(){const a=t(".filters [aria-pressed=true]").textContent,e=t("#find").value.trim().toLowerCase();o.forEach(n=>{const i=t("h2",n).textContent+" "+t("code",n).textContent;n.hidden=a!=="전체"&&n.dataset.group!==a||!i.toLowerCase().includes(e)}),t("#no-match").hidden=o.some(n=>!n.hidden)}t("#find").oninput=c;u(".filters button").forEach(a=>a.onclick=()=>{t(".filters [aria-pressed=true]").setAttribute("aria-pressed","false"),a.setAttribute("aria-pressed","true"),c()});t(".btn-accordion").onclick=a=>{const e=a.currentTarget,n=e.classList.toggle("active");e.setAttribute("aria-expanded",String(n)),t(".accordion-item").classList.toggle("active",n),t("#sample-panel").hidden=!n};u(".page-link").forEach(a=>a.onclick=()=>{t(".page-link.active").removeAttribute("aria-current"),t(".page-link.active").classList.remove("active"),a.classList.add("active"),a.setAttribute("aria-current","page"),d(a.textContent+"페이지를 선택했습니다.")});t("#dialog-example").onclick=async()=>{await b("변경 사항을 저장하시겠습니까?","저장")&&d("저장되었습니다.")};t("#toast-example").onclick=()=>d("저장되었습니다.");p(null,"직접 입력하고 서식을 적용해 보세요.");h("공지사항 예시",()=>[["번호","구분","제목","작성자"],[2,"중요","시스템 정기 점검 안내","김관리"],[1,"일반","서비스 이용 안내","이서연"]]);
