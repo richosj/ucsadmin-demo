@@ -1,4 +1,4 @@
-import{$ as u,a as t,t as d,c as b}from"./common-DWI2yqC3.js";import{createEditor as p}from"./editor-Cld5oL4_.js";import{b as h}from"./exports-Byap-bDb.js";import"./preload-helper-PPVm8Dsz.js";const m=`<div class="rich-editor">
+import{$ as u,a as t,t as d,c as b}from"./common-ClzJpZdv.js";import{createEditor as p}from"./editor-Crd9GARw.js";import{b as h}from"./exports-C9IO0-wZ.js";import"./preload-helper-PPVm8Dsz.js";const m=`<div class="rich-editor">
   <div class="editor-tools" role="group" aria-label="본문 서식">
     <select aria-label="문단 스타일" id="heading">
       <option value="">본문</option><option value="2">제목 1</option><option value="3">제목 2</option>
