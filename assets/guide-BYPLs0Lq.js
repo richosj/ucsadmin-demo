@@ -1,4 +1,4 @@
-import{$ as u,a as t,t as d,c as b}from"./common-ClzJpZdv.js";import{createEditor as p}from"./editor-Crd9GARw.js";import{b as h}from"./exports-C9IO0-wZ.js";import"./preload-helper-PPVm8Dsz.js";const m=`<div class="rich-editor">
+import{$ as u,a as t,t as d,c as b}from"./common-jMpFvnzs.js";import{createEditor as p}from"./editor-ARBcSk29.js";import{b as m}from"./exports-CGtrcIky.js";import"./preload-helper-PPVm8Dsz.js";const h=`<div class="rich-editor">
   <div class="editor-tools" role="group" aria-label="본문 서식">
     <select aria-label="문단 스타일" id="heading">
       <option value="">본문</option><option value="2">제목 1</option><option value="3">제목 2</option>
@@ -36,7 +36,30 @@ import{$ as u,a as t,t as d,c as b}from"./common-ClzJpZdv.js";import{createEdito
   </div>
   <div id="rich-body" class="rich-content"></div>
 </div>
-`,v=`<div class="scrim" hidden></div>
+`,v=`<div id="krds-masthead" role="region" aria-label="공식 누리집 안내 예시">
+  <div class="toggle-wrap">
+    <div class="toggle-head">
+      <div class="inner">
+        <span class="masthead-example">예시</span>
+        <span class="nuri-txt">이 누리집은 대한민국 공식 전자정부 누리집입니다.</span>
+        <button type="button" class="krds-btn xsmall text toggle-btn" data-action="masthead" aria-expanded="false" aria-controls="masthead-body">
+          <span class="masthead-prefix">공식 누리집</span> 확인방법
+          <span class="sr-only">열림</span>
+        </button>
+      </div>
+    </div>
+    <div class="toggle-body" id="masthead-body" hidden>
+      <div class="inner">
+        <ul class="krds-info-list decimal masthead-help" role="list">
+          <li role="listitem">웹 브라우저 주소창의 주소가 <strong>go.kr</strong> 또는 <strong>or.kr</strong>로 끝나는지 확인합니다.</li>
+          <li role="listitem">주소창의 자물쇠를 눌러 보안 연결이 적용됐는지 확인합니다.</li>
+          <li role="listitem">누리집 안내에서 운영 주체와 개인정보 처리 안내가 있는지 확인합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+`,f=`<div class="scrim" hidden></div>
 <div class="sidebar" id="sidebar">
   <nav aria-label="주 메뉴">
     <ul class="nav-tree">
@@ -109,11 +132,11 @@ import{$ as u,a as t,t as d,c as b}from"./common-ClzJpZdv.js";import{createEdito
   </nav>
   <button type="button" class="logout" data-logout><i data-lucide="log-out"></i>로그아웃</button>
 </div>
-`,f=`<div class="downloads">
+`,g=`<div class="downloads">
   <button type="button" class="krds-btn small tertiary" id="excel"><i data-lucide="file-spreadsheet"></i>엑셀 다운로드</button>
   <button type="button" class="krds-btn small tertiary" id="export" aria-label="CSV 다운로드"><i data-lucide="download"></i>CSV</button>
 </div>
-`,o=u(".sample");for(const a of o){const e=t(".preview",a),n=e.id==="sample-editor"?`<span id="body-label">내용</span><span id="length"></span>
-`+m+`
-<p hidden id="input-error"></p>`:e.id==="sample-navigation"?v:e.id==="sample-download"?f:e.innerHTML.trim().replace(/\n {10}/g,`
-`),i=t("pre",a);t("code",i).textContent=n;const l=t(".show-code",a),r=t("h2",a).textContent.trim(),s=t(".copy-code",a);i.id="code-"+o.indexOf(a),l.setAttribute("aria-controls",i.id),l.setAttribute("aria-label",l.textContent+" · "+r),s.setAttribute("aria-label",s.textContent.trim()+" · "+r),l.onclick=()=>{i.hidden=!i.hidden,l.setAttribute("aria-expanded",String(!i.hidden)),l.textContent=i.hidden?"HTML 보기":"HTML 닫기",l.setAttribute("aria-label",l.textContent+" · "+r)},s.onclick=async()=>{try{await navigator.clipboard.writeText(n),d("HTML을 복사했습니다.")}catch{i.hidden&&l.click(),window.getSelection().selectAllChildren(i),d("선택한 코드를 복사해 주세요.")}}}function c(){const a=t(".filters [aria-pressed=true]").textContent,e=t("#find").value.trim().toLowerCase();o.forEach(n=>{const i=t("h2",n).textContent+" "+t("code",n).textContent;n.hidden=a!=="전체"&&n.dataset.group!==a||!i.toLowerCase().includes(e)}),t("#no-match").hidden=o.some(n=>!n.hidden)}t("#find").oninput=c;u(".filters button").forEach(a=>a.onclick=()=>{t(".filters [aria-pressed=true]").setAttribute("aria-pressed","false"),a.setAttribute("aria-pressed","true"),c()});t(".btn-accordion").onclick=a=>{const e=a.currentTarget,n=e.classList.toggle("active");e.setAttribute("aria-expanded",String(n)),t(".accordion-item").classList.toggle("active",n),t("#sample-panel").hidden=!n};u(".page-link").forEach(a=>a.onclick=()=>{t(".page-link.active").removeAttribute("aria-current"),t(".page-link.active").classList.remove("active"),a.classList.add("active"),a.setAttribute("aria-current","page"),d(a.textContent+"페이지를 선택했습니다.")});t("#dialog-example").onclick=async()=>{await b("변경 사항을 저장하시겠습니까?","저장")&&d("저장되었습니다.")};t("#toast-example").onclick=()=>d("저장되었습니다.");p(null,"직접 입력하고 서식을 적용해 보세요.");h("공지사항 예시",()=>[["번호","구분","제목","작성자"],[2,"중요","시스템 정기 점검 안내","김관리"],[1,"일반","서비스 이용 안내","이서연"]]);
+`,o=u(".sample"),y={"sample-editor":`<span id="body-label">내용</span><span id="length"></span>
+`+h+`
+<p hidden id="input-error"></p>`,"sample-masthead":v,"sample-navigation":f,"sample-download":g};for(const a of o){const l=t(".preview",a),n=y[l.id]??l.innerHTML.trim().replace(/\n {10}/g,`
+`),i=t("pre",a);t("code",i).textContent=n;const e=t(".show-code",a),s=t("h2",a).textContent.trim(),r=t(".copy-code",a);i.id="code-"+o.indexOf(a),e.setAttribute("aria-controls",i.id),e.setAttribute("aria-label",e.textContent+" · "+s),r.setAttribute("aria-label",r.textContent.trim()+" · "+s),e.onclick=()=>{i.hidden=!i.hidden,e.setAttribute("aria-expanded",String(!i.hidden)),e.textContent=i.hidden?"HTML 보기":"HTML 닫기",e.setAttribute("aria-label",e.textContent+" · "+s)},r.onclick=async()=>{try{await navigator.clipboard.writeText(n),d("HTML을 복사했습니다.")}catch{i.hidden&&e.click(),window.getSelection().selectAllChildren(i),d("선택한 코드를 복사해 주세요.")}}}function c(){const a=t(".filters [aria-pressed=true]").textContent,l=t("#find").value.trim().toLowerCase();o.forEach(n=>{const i=t("h2",n).textContent+" "+t("code",n).textContent;n.hidden=a!=="전체"&&n.dataset.group!==a||!i.toLowerCase().includes(l)}),t("#no-match").hidden=o.some(n=>!n.hidden)}t("#find").oninput=c;u(".filters button").forEach(a=>a.onclick=()=>{t(".filters [aria-pressed=true]").setAttribute("aria-pressed","false"),a.setAttribute("aria-pressed","true"),c()});t("#sample-masthead button").onclick=()=>{const a=t('[data-action="masthead"]');t("#masthead-body").hidden&&a.click(),a.focus()};t(".btn-accordion").onclick=a=>{const l=a.currentTarget,n=l.classList.toggle("active");l.setAttribute("aria-expanded",String(n)),t(".accordion-item").classList.toggle("active",n),t("#sample-panel").hidden=!n};u(".page-link").forEach(a=>a.onclick=()=>{t(".page-link.active").removeAttribute("aria-current"),t(".page-link.active").classList.remove("active"),a.classList.add("active"),a.setAttribute("aria-current","page"),d(a.textContent+"페이지를 선택했습니다.")});t("#dialog-example").onclick=async()=>{await b("변경 사항을 저장하시겠습니까?","저장")&&d("저장되었습니다.")};t("#toast-example").onclick=()=>d("저장되었습니다.");p(null,"직접 입력하고 서식을 적용해 보세요.");m("공지사항 예시",()=>[["번호","구분","제목","작성자"],[2,"중요","시스템 정기 점검 안내","김관리"],[1,"일반","서비스 이용 안내","이서연"]]);
