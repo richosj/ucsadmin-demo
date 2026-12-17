@@ -1,4 +1,4 @@
-import{$ as u,a as t,t as d,c as b}from"./common-DmnBBHrE.js";import{createEditor as p}from"./editor-CzWjNrPW.js";import{b as m}from"./exports-DD-ZZ1TF.js";import"./preload-helper-PPVm8Dsz.js";const h=`<div class="rich-editor">
+import{$ as u,a as t,t as d,c as b}from"./common-R0OATzzX.js";import{createEditor as p}from"./editor-B5WE1xzH.js";import{b as m}from"./exports-DNT2BvCQ.js";import"./preload-helper-PPVm8Dsz.js";const h=`<div class="rich-editor">
   <div class="editor-tools" role="group" aria-label="본문 서식">
     <select aria-label="문단 스타일" id="heading">
       <option value="">본문</option><option value="2">제목 1</option><option value="3">제목 2</option>
@@ -36,11 +36,10 @@ import{$ as u,a as t,t as d,c as b}from"./common-DmnBBHrE.js";import{createEdito
   </div>
   <div id="rich-body" class="rich-content"></div>
 </div>
-`,v=`<div id="krds-masthead" role="region" aria-label="공식 누리집 안내 예시">
+`,v=`<div id="krds-masthead" role="region" aria-label="공식 누리집 안내">
   <div class="toggle-wrap">
     <div class="toggle-head">
       <div class="inner">
-        <span class="masthead-example">예시</span>
         <span class="nuri-txt">이 누리집은 대한민국 공식 전자정부 누리집입니다.</span>
         <button type="button" class="krds-btn xsmall text toggle-btn" data-action="masthead" aria-expanded="false" aria-controls="masthead-body">
           <span class="masthead-prefix">공식 누리집</span> 확인방법
