@@ -1,4 +1,4 @@
-import{$ as u,a as t,t as d,c as b}from"./common-jMpFvnzs.js";import{createEditor as p}from"./editor-ARBcSk29.js";import{b as m}from"./exports-CGtrcIky.js";import"./preload-helper-PPVm8Dsz.js";const h=`<div class="rich-editor">
+import{$ as u,a as t,t as d,c as b}from"./common-DmnBBHrE.js";import{createEditor as p}from"./editor-CzWjNrPW.js";import{b as m}from"./exports-DD-ZZ1TF.js";import"./preload-helper-PPVm8Dsz.js";const h=`<div class="rich-editor">
   <div class="editor-tools" role="group" aria-label="본문 서식">
     <select aria-label="문단 스타일" id="heading">
       <option value="">본문</option><option value="2">제목 1</option><option value="3">제목 2</option>
@@ -89,6 +89,7 @@ import{$ as u,a as t,t as d,c as b}from"./common-jMpFvnzs.js";import{createEdito
           <ul>
             <li><a href="./notices.html" data-nav>공지사항</a></li>
             <li data-edit><a href="./notice-write.html" data-nav>공지 등록</a></li>
+            <li><a href="./popups.html" data-nav>메인 팝업 관리</a></li>
             <li><a href="./inquiries.html" data-nav>문의 관리<span class="badge-count" data-waiting></span></a></li>
             <li>
               <button type="button" aria-controls="nav-inquiries" aria-expanded="false">답변 상태별 조회</button>
